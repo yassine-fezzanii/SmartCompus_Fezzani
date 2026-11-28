@@ -8,14 +8,34 @@ from app.db.models.academic import (
     Specialite,
     Tarif,
 )
+from app.db.models.users_admissions import (
+    Conversation,
+    DemandeEquivalence,
+    DemandePreinscription,
+    Entretien,
+    Message,
+    ProfilAcademique,
+    RendezVous,
+    Utilisateur,
+    Visiteur,
+)
 
 __all__ = [
     "ConditionAdmission",
+    "Conversation",
+    "DemandeEquivalence",
+    "DemandePreinscription",
+    "Entretien",
     "Formation",
     "Matiere",
+    "Message",
     "Prerequis",
+    "ProfilAcademique",
     "ProgrammeEtude",
     "ProgrammeMatiere",
+    "RendezVous",
     "Specialite",
     "Tarif",
+    "Utilisateur",
+    "Visiteur",
 ]
