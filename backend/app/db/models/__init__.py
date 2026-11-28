@@ -8,6 +8,12 @@ from app.db.models.academic import (
     Specialite,
     Tarif,
 )
+from app.db.models.documents_rag import (
+    Document,
+    DocumentChunk,
+    DocumentVersion,
+    TraitementVectorisation,
+)
 from app.db.models.users_admissions import (
     Conversation,
     DemandeEquivalence,
@@ -25,6 +31,9 @@ __all__ = [
     "Conversation",
     "DemandeEquivalence",
     "DemandePreinscription",
+    "Document",
+    "DocumentChunk",
+    "DocumentVersion",
     "Entretien",
     "Formation",
     "Matiere",
@@ -36,6 +45,7 @@ __all__ = [
     "RendezVous",
     "Specialite",
     "Tarif",
+    "TraitementVectorisation",
     "Utilisateur",
     "Visiteur",
 ]

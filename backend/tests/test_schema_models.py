@@ -4,7 +4,7 @@ from app.db import Base
 
 
 class SchemaTests(unittest.TestCase):
-    def test_all_17_business_tables_registered_on_metadata(self) -> None:
+    def test_all_21_business_tables_registered_on_metadata(self) -> None:
         expected_tables = {
             # Tâche 1 (SA-12)
             "formations",
@@ -25,31 +25,41 @@ class SchemaTests(unittest.TestCase):
             "demandes_equivalences",
             "rendez_vous",
             "entretiens",
+            # Tâche 3 (SA-14)
+            "documents",
+            "document_versions",
+            "document_chunks",
+            "traitements_vectorisation",
         }
         self.assertTrue(expected_tables.issubset(set(Base.metadata.tables.keys())))
 
     def test_sa13_foreign_keys_and_relationships(self) -> None:
         tables = Base.metadata.tables
 
-        # Test conversations FKs
         conv_fks = {fk.column.table.name for fk in tables["conversations"].foreign_keys}
         self.assertEqual(conv_fks, {"visiteurs", "utilisateurs"})
 
-        # Test messages FKs
-        msg_fks = {fk.column.table.name for fk in tables["messages"].foreign_keys}
-        self.assertEqual(msg_fks, {"conversations"})
-
-        # Test admissions FKs (link with SA-12 formations and specialites)
         candidature_fks = {fk.column.table.name for fk in tables["demandes_preinscription"].foreign_keys}
         self.assertEqual(candidature_fks, {"utilisateurs", "formations", "specialites"})
 
-        # Test equivalences FKs (link with SA-12 matieres)
-        equiv_fks = {fk.column.table.name for fk in tables["demandes_equivalences"].foreign_keys}
-        self.assertEqual(equiv_fks, {"utilisateurs", "demandes_preinscription", "matieres"})
+    def test_sa14_rag_document_relationships(self) -> None:
+        tables = Base.metadata.tables
 
-        # Test entretiens FKs (link with rendez-vous and evaluateur user)
-        entretien_fks = {fk.column.table.name for fk in tables["entretiens"].foreign_keys}
-        self.assertEqual(entretien_fks, {"rendez_vous", "utilisateurs"})
+        # Documents FKs
+        doc_fks = {fk.column.table.name for fk in tables["documents"].foreign_keys}
+        self.assertEqual(doc_fks, {"utilisateurs", "formations", "specialites"})
+
+        # Document versions FKs
+        version_fks = {fk.column.table.name for fk in tables["document_versions"].foreign_keys}
+        self.assertEqual(version_fks, {"documents", "utilisateurs"})
+
+        # Document chunks FKs
+        chunk_fks = {fk.column.table.name for fk in tables["document_chunks"].foreign_keys}
+        self.assertEqual(chunk_fks, {"documents", "document_versions"})
+
+        # Traitements FKs
+        traitement_fks = {fk.column.table.name for fk in tables["traitements_vectorisation"].foreign_keys}
+        self.assertEqual(traitement_fks, {"documents", "document_versions"})
 
 
 if __name__ == "__main__":

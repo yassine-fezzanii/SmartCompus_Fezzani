@@ -1,10 +1,10 @@
 # Modèle de données PostgreSQL — SmartCampus AI
 
-Ce document présente la conception complète du modèle de données relationnel de **SmartCampus AI** (avec extension `pgvector` activée pour le pipeline RAG).
+Ce document présente la conception complète et finale du modèle de données relationnel de **SmartCampus AI** (avec extension `pgvector` activée pour le pipeline RAG).
 
 ---
 
-## Vue d'ensemble du Schéma (Tâche 1 + Tâche 2)
+## Vue d'ensemble Complète (Tâche 1 + Tâche 2 + Tâche 3)
 
 ```mermaid
 erDiagram
@@ -16,12 +16,14 @@ erDiagram
     FORMATIONS ||--o{ PREREQUIS : "exige"
     FORMATIONS ||--o{ TARIFS : "tarife"
     FORMATIONS ||--o{ DEMANDES_PREINSCRIPTION : "recoit"
+    FORMATIONS ||--o{ DOCUMENTS : "documente"
 
     SPECIALITES ||--o{ PROGRAMMES_ETUDES : "organise"
     SPECIALITES |o--o{ CONDITIONS_ADMISSION : "precise"
     SPECIALITES |o--o{ PREREQUIS : "exige"
     SPECIALITES |o--o{ TARIFS : "adapte"
     SPECIALITES |o--o{ DEMANDES_PREINSCRIPTION : "cible"
+    SPECIALITES |o--o{ DOCUMENTS : "documente"
 
     PROGRAMMES_ETUDES ||--o{ PROGRAMME_MATIERES : "contient"
     MATIERES ||--o{ PROGRAMME_MATIERES : "est_enseignee_dans"
@@ -38,6 +40,8 @@ erDiagram
     UTILISATEURS ||--o{ DEMANDES_EQUIVALENCES : "demande"
     UTILISATEURS ||--o{ RENDEZ_VOUS : "participe"
     UTILISATEURS ||--o{ ENTRETIENS : "evalue"
+    UTILISATEURS ||--o{ DOCUMENTS : "cree"
+    UTILISATEURS ||--o{ DOCUMENT_VERSIONS : "importe"
 
     VISITEURS ||--o{ CONVERSATIONS : "initie"
     CONVERSATIONS ||--o{ MESSAGES : "contient"
@@ -47,8 +51,74 @@ erDiagram
     RENDEZ_VOUS ||--o| ENTRETIENS : "aboutit_a"
 
     %% ==========================================
+    %% 3. DOCUMENTS, VERSIONING & RAG (SA-14 / Tâche 3)
+    %% ==========================================
+    DOCUMENTS ||--o{ DOCUMENT_VERSIONS : "evolue_en"
+    DOCUMENTS ||--o{ DOCUMENT_CHUNKS : "est_decoupe_en"
+    DOCUMENTS ||--o{ TRAITEMENTS_VECTORISATION : "subit"
+
+    DOCUMENT_VERSIONS ||--o{ DOCUMENT_CHUNKS : "indexe"
+    DOCUMENT_VERSIONS ||--o{ TRAITEMENTS_VECTORISATION : "declenche"
+
+    %% ==========================================
     %% DÉFINITIONS DES TABLES
     %% ==========================================
+    DOCUMENTS {
+        uuid id PK
+        varchar titre
+        text description
+        varchar type_document "BROCHURE|REGLEMENT|SYLLABUS|FAQ|GRILLE_TARIF|GUIDE_ADMISSION"
+        varchar statut "ACTIF|ARCHIVE|EN_TRAITEMENT|SUPPRIME"
+        uuid formation_id FK
+        uuid specialite_id FK
+        uuid cree_par_id FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    DOCUMENT_VERSIONS {
+        uuid id PK
+        uuid document_id FK
+        int numero_version
+        varchar nom_fichier_original
+        varchar storage_path
+        varchar mime_type
+        bigint taille_octets
+        varchar hash_sha256
+        boolean est_courante
+        uuid uploade_par_id FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    DOCUMENT_CHUNKS {
+        uuid id PK
+        uuid document_id FK
+        uuid version_id FK
+        int chunk_index
+        text contenu
+        int nb_tokens
+        jsonb metadata_json
+        vector_1536 embedding
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    TRAITEMENTS_VECTORISATION {
+        uuid id PK
+        uuid document_id FK
+        uuid version_id FK
+        varchar type_operation "INDEXATION_AJOUT|REINDEXATION_MODIFICATION|PURGE_SUPPRESSION"
+        varchar statut "EN_ATTENTE|EN_COURS|TERMINE|ECHEC"
+        int nb_chunks_traites
+        text message_erreur
+        int tentatives
+        timestamptz debut_traitement
+        timestamptz fin_traitement
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
     UTILISATEURS {
         uuid id PK
         varchar email UK
@@ -268,16 +338,11 @@ erDiagram
 
 ---
 
-## Synthèse des Relations — Tâche 2 (SA-13)
+## Synthèse des Relations — Tâche 3 (SA-14)
 
 | Table | Clé Primaire | Clés Étrangères (FK) | Règle Métier & Contrainte |
 | :--- | :--- | :--- | :--- |
-| `utilisateurs` | `id (UUID)` | Aucune | `CHECK role IN ('CANDIDAT', 'RESPONSABLE', 'ADMIN', 'ENSEIGNANT')`. Unique sur `email`. |
-| `visiteurs` | `id (UUID)` | `utilisateur_id` → `utilisateurs(id)` (ON DELETE SET NULL) | Suivi des visiteurs sans compte avec `visitor_token` UUID unique. |
-| `conversations` | `id (UUID)` | `visiteur_id` → `visiteurs(id)`<br>`utilisateur_id` → `utilisateurs(id)` | `CHECK (visiteur_id IS NOT NULL OR utilisateur_id IS NOT NULL)`. |
-| `messages` | `id (UUID)` | `conversation_id` → `conversations(id)` (ON DELETE CASCADE) | `CHECK type_message IN ('TEXT', 'AUDIO')`. Support vocal (`audio_url`), langue (`langue_detectee`) et sources RAG (`sources_json`). Index composite `(conversation_id, created_at)`. |
-| `profils_academiques` | `id (UUID)` | `utilisateur_id` → `utilisateurs(id)` (ON DELETE CASCADE) | Relation 1:1 stricte (`UNIQUE utilisateur_id`). |
-| `demandes_preinscription` | `id (UUID)` | `candidat_id` → `utilisateurs(id)`<br>`formation_id` → `formations(id)`<br>`specialite_id` → `specialites(id)` | Workflow de statut : `BROUILLON`, `SOUMISE`, `EN_ETUDE`, `ACCEPTEE`, etc. Pièces jointes en `JSONB`. |
-| `demandes_equivalences` | `id (UUID)` | `candidat_id` → `utilisateurs(id)`<br>`candidature_id` → `demandes_preinscription(id)`<br>`matiere_cible_id` → `matieres(id)`<br>`decision_par_id` → `utilisateurs(id)` | Demande de dispense/équivalence pour une matière cible spécifique du programme. |
-| `rendez_vous` | `id (UUID)` | `candidat_id` → `utilisateurs(id)`<br>`responsable_id` → `utilisateurs(id)`<br>`candidature_id` → `demandes_preinscription(id)` | `CHECK duree_minutes > 0`. Types `ORIENTATION` ou `ENTRETIEN_ADMISSION`. |
-| `entretiens` | `id (UUID)` | `rendez_vous_id` → `rendez_vous(id)` (ON DELETE CASCADE, UNIQUE)<br>`evaluateur_id` → `utilisateurs(id)` | Relation 1:1 avec le RDV d'entretien. Grille d'évaluation en `JSONB`, avis `FAVORABLE`, `RESERVE`, ou `DEFAVORABLE`. |
+| `documents` | `id (UUID)` | `cree_par_id` → `utilisateurs(id)`<br>`formation_id` → `formations(id)` (nullable)<br>`specialite_id` → `specialites(id)` (nullable) | `CHECK type_document IN ('BROCHURE', 'REGLEMENT', 'SYLLABUS', 'FAQ', 'GRILLE_TARIF', 'GUIDE_ADMISSION')`. Statuts : `ACTIF`, `ARCHIVE`, `EN_TRAITEMENT`, `SUPPRIME`. |
+| `document_versions` | `id (UUID)` | `document_id` → `documents(id)` (ON DELETE CASCADE)<br>`uploade_par_id` → `utilisateurs(id)` | `UNIQUE(document_id, numero_version)`. Empreinte numérique `hash_sha256` pour détection des doublons. Statut `est_courante`. |
+| `document_chunks` | `id (UUID)` | `document_id` → `documents(id)` (ON DELETE CASCADE)<br>`version_id` → `document_versions(id)` (ON DELETE CASCADE) | Chunks textuels découpés avec colonne vectorielle `embedding VECTOR(1536)` pour recherche vectorielle cosine `pgvector`. `UNIQUE(version_id, chunk_index)`. |
+| `traitements_vectorisation` | `id (UUID)` | `document_id` → `documents(id)` (ON DELETE CASCADE)<br>`version_id` → `document_versions(id)` (ON DELETE CASCADE) | `CHECK type_operation IN ('INDEXATION_AJOUT', 'REINDEXATION_MODIFICATION', 'PURGE_SUPPRESSION')`. Statuts : `EN_ATTENTE`, `EN_COURS`, `TERMINE`, `ECHEC`. Suivi des erreurs, tentatives et compteurs de chunks. |
