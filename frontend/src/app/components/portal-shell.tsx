@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowLeftRight,
   Bell,
@@ -37,8 +37,8 @@ const navigation: Record<PortalRole, NavigationItem[]> = {
   ],
   teacher: [
     { href: "/teacher", label: "Tableau de bord", icon: LayoutDashboard },
-    { href: "/teacher/courses", label: "Mes cours", icon: BookOpen },
-    { href: "/teacher/students", label: "Étudiants", icon: Users },
+    { href: "/teacher/courses", label: "Matières des programmes", icon: BookOpen },
+    { href: "/teacher/students", label: "Candidats", icon: Users },
     { href: "/teacher/schedule", label: "Emploi du temps", icon: CalendarDays },
     { href: "/teacher/grades", label: "Notes et évaluations", icon: ClipboardCheck },
     { href: "/teacher/settings", label: "Paramètres", icon: Settings },
@@ -46,8 +46,8 @@ const navigation: Record<PortalRole, NavigationItem[]> = {
 };
 
 const profiles: Record<PortalRole, { name: string; role: string; initials: string }> = {
-  admin: { name: "Yassine Admin", role: "Administrateur", initials: "YA" },
-  teacher: { name: "Dr. H. Ben Ali", role: "Enseignant", initials: "HB" },
+  admin: { name: "Administration", role: "Espace administratif", initials: "AD" },
+  teacher: { name: "Enseignant", role: "Aucune session connectée", initials: "EN" },
 };
 
 export default function PortalShell({
@@ -55,9 +55,15 @@ export default function PortalShell({
   children,
 }: Readonly<{ role: PortalRole; children: React.ReactNode }>) {
   const pathname = usePathname();
+  const router = useRouter();
   const profile = profiles[role];
   const otherSpace = role === "admin" ? "/teacher" : "/admin";
   const otherSpaceLabel = role === "admin" ? "Espace enseignant" : "Espace administration";
+
+  function logout() {
+    window.sessionStorage.removeItem("smartcampus_access_token");
+    router.replace("/login");
+  }
 
   return (
     <main className="portal-shell portal-layout">
@@ -96,9 +102,9 @@ export default function PortalShell({
             <Link href={otherSpace} aria-label={otherSpaceLabel} title={otherSpaceLabel}>
               <ArrowLeftRight size={16} />
             </Link>
-            <Link href="/login" aria-label="Se déconnecter" title="Se déconnecter">
+            <button type="button" onClick={logout} aria-label="Se déconnecter" title="Se déconnecter">
               <LogOut size={16} />
-            </Link>
+            </button>
           </div>
         </header>
         {children}

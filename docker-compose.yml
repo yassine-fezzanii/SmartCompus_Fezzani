@@ -21,9 +21,12 @@ services:
       - .env
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://smartcampus:change-this-local-password@db:5432/smartcampus}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:3000},http://localhost:3001,http://localhost:3002"
+      SMARTCAMPUS_CSV_DIR: /app/docs
     ports:
       - "8000:8000"
+    volumes:
+      - ./docs:/app/docs:ro
     depends_on:
       db:
         condition: service_healthy

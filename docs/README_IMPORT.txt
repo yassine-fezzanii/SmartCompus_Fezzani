@@ -32,3 +32,17 @@ Programmes année/semestre: 40
 Matières catalogue: 211
 Liaisons programme-matière: 87
 Tarifs: 28
+
+Import dans la base locale (depuis la racine du projet):
+
+```powershell
+docker compose up -d db
+docker compose build backend
+docker compose run --rm backend alembic upgrade head
+docker compose run --rm backend python -m app.db.import_csv --replace
+```
+
+Attention: `--replace` vide les tables applicatives avant l'import, mais conserve
+`alembic_version`. Les deux comptes responsables de démonstration sont recréés.
+Avant l'import, définissez un mot de passe non vide dans `DEMO_ACCOUNT_PASSWORD`
+dans `.env`. Le mot de passe n'est pas stocké dans le dépôt.

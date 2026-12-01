@@ -14,6 +14,7 @@ from app.db.models.documents_rag import (
     DocumentVersion,
     TraitementVectorisation,
 )
+from app.db.models.operations import CreneauEmploi, Departement, InscriptionEtudiant, NoteEtudiant
 from app.db.models.users_admissions import (
     Conversation,
     DemandeEquivalence,
@@ -29,6 +30,8 @@ from app.db.models.users_admissions import (
 __all__ = [
     "ConditionAdmission",
     "Conversation",
+    "CreneauEmploi",
+    "Departement",
     "DemandeEquivalence",
     "DemandePreinscription",
     "Document",
@@ -36,8 +39,10 @@ __all__ = [
     "DocumentVersion",
     "Entretien",
     "Formation",
+    "InscriptionEtudiant",
     "Matiere",
     "Message",
+    "NoteEtudiant",
     "Prerequis",
     "ProfilAcademique",
     "ProgrammeEtude",

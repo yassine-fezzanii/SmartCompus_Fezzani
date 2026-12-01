@@ -4,7 +4,7 @@ from app.db import Base
 
 
 class SchemaTests(unittest.TestCase):
-    def test_all_21_business_tables_registered_on_metadata(self) -> None:
+    def test_all_business_tables_registered_on_metadata(self) -> None:
         expected_tables = {
             # Tâche 1 (SA-12)
             "formations",
@@ -30,8 +30,27 @@ class SchemaTests(unittest.TestCase):
             "document_versions",
             "document_chunks",
             "traitements_vectorisation",
+            "departements",
+            "inscriptions_etudiants",
+            "notes_etudiants",
+            "creneaux_emploi",
         }
         self.assertTrue(expected_tables.issubset(set(Base.metadata.tables.keys())))
+
+    def test_academic_operations_are_linked_to_existing_records(self) -> None:
+        tables = Base.metadata.tables
+        self.assertEqual(
+            {fk.column.table.name for fk in tables["inscriptions_etudiants"].foreign_keys},
+            {"utilisateurs", "programmes_etudes"},
+        )
+        self.assertEqual(
+            {fk.column.table.name for fk in tables["notes_etudiants"].foreign_keys},
+            {"inscriptions_etudiants", "programmes_etudes", "programme_matieres", "matieres"},
+        )
+        self.assertEqual(
+            {fk.column.table.name for fk in tables["creneaux_emploi"].foreign_keys},
+            {"utilisateurs", "programmes_etudes", "programme_matieres", "matieres"},
+        )
 
     def test_sa13_foreign_keys_and_relationships(self) -> None:
         tables = Base.metadata.tables
