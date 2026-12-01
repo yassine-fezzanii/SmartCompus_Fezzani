@@ -1,0 +1,16 @@
+﻿id,formation_id,code,nom,description,capacite_accueil,est_active
+d96994dd-3f97-50ef-bf5f-959c2870f5e7,d81fb6b4-5b46-5f73-97fb-6f35572e392d,PREPA-MP-PARCOURS,Cycle préparatoire MP,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+f280dccd-6f9d-532f-a53c-0f417f6c6cdc,1739878f-e3cc-5bc0-94ed-9841b3c78d22,LIC-GLSI-PARCOURS,Licence Génie Logiciel et Système d'Information,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+264f3758-c7a2-58c4-939f-36502df98678,c33a9c93-a98a-56ea-9f8f-5dfbd3f18fca,LIC-RES-CYB-PARCOURS,Licence Réseaux et Cybersécurité,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+4110cfe9-b557-5210-aa3f-43beeb834a6b,28caa74d-5db8-5da6-9f42-c3aa1b6759dd,LIC-IOT-PARCOURS,Licence Systèmes Embarqués & IoT,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+55dc71b8-6000-5c50-8d89-2d6ae35c95be,34c27b8f-8618-56f6-b223-213b6d4f73af,LIC-BIGDATA-PARCOURS,Licence Big Data et Analyse de Données,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+5ca66fd3-6599-52c4-9834-cf7c7b4f7133,c7b652a0-3026-5c25-88ec-88c0f9ef65fd,LIC-GLSI-IA-PARCOURS,Licence Génie Logiciel & Systèmes Intelligents,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+4efe7e38-d3a4-5f89-9bd0-1040eb1253a3,c3b09490-7ec3-5d3b-b03b-74abde682334,LIC-SEIER-PARCOURS,Licence Systèmes Électriques Intelligents & Énergies Renouvelables,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+cbbdc0c1-644d-5d64-8419-6815c10699df,39cc4a68-1474-557e-9f58-987ae9550712,LIC-MECA-INT-PARCOURS,Licence Mécatronique & Systèmes Intelligents,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+21699966-431b-5b84-9546-145921bc6f9f,42d1212d-2ccf-545c-aaf2-9e4b788e8283,ING-INFO-PARCOURS,Cycle ingénieur Génie Informatique,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+9c3fe75c-c2cb-56f8-9c8c-01feadda1ac9,004d0a52-817c-5c58-9c04-9333c5153c1f,ING-CIVIL-PARCOURS,Cycle ingénieur Génie Civil,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+57ac2c5b-8b05-5689-93e7-80442c6c2247,e41a9148-e4ae-5268-857e-896b58deac59,ING-INDUS-PARCOURS,Cycle ingénieur Génie Industriel,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+8b85f1a7-9519-5967-afc4-ab3cc91c8f07,16bc6264-cd11-5863-b0b3-b9db58ad7002,ING-MECA-PARCOURS,Cycle ingénieur Génie Mécanique,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+f07000db-133b-5e33-9afd-3f26ad919c71,73e758e4-65a3-515d-a6b4-07f625429fbd,ING-PROCEDES-PARCOURS,Cycle ingénieur Génie des Procédés,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+17a40668-904b-50a9-b6bd-fd3105ff912c,9e2a42e9-6cf1-5803-b6ef-19ea944af557,MASTER-I40-PARCOURS,Master Industrie 4.0,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true
+52c8db62-087c-5dc3-bd40-369437437efd,745609b8-cc06-5ff6-b594-c59bd899870e,ARCH-ISA-PARCOURS,Architecture ISA,Parcours associé à la formation. Vérifier l'intitulé officiel exact.,,true

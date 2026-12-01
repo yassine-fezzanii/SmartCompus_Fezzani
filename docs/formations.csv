@@ -1,0 +1,16 @@
+﻿id,code,titre,niveau,duree_annees,langue_enseignement,mode,description,est_active
+d81fb6b4-5b46-5f73-97fb-6f35572e392d,PREPA-MP,Cycle préparatoire MP,Cycle préparatoire,2,Français,Présentiel,Cycle préparatoire aux études d'ingénieur,true
+1739878f-e3cc-5bc0-94ed-9841b3c78d22,LIC-GLSI,Licence Génie Logiciel et Système d'Information,Licence,3,Français,Présentiel,Licence en génie logiciel et systèmes d'information,true
+c33a9c93-a98a-56ea-9f8f-5dfbd3f18fca,LIC-RES-CYB,Licence Réseaux et Cybersécurité,Licence,3,Français,Présentiel,Licence orientée réseaux et cybersécurité,true
+28caa74d-5db8-5da6-9f42-c3aa1b6759dd,LIC-IOT,Licence Systèmes Embarqués & IoT,Licence,3,Français,Présentiel,Licence en systèmes embarqués et Internet des objets,true
+34c27b8f-8618-56f6-b223-213b6d4f73af,LIC-BIGDATA,Licence Big Data et Analyse de Données,Licence,3,Français,Présentiel,Licence en Big Data et analyse de données,true
+c7b652a0-3026-5c25-88ec-88c0f9ef65fd,LIC-GLSI-IA,Licence Génie Logiciel & Systèmes Intelligents,Licence,3,Français,Présentiel,Licence en génie logiciel et systèmes intelligents; intitulé à confirmer,true
+c3b09490-7ec3-5d3b-b03b-74abde682334,LIC-SEIER,Licence Systèmes Électriques Intelligents & Énergies Renouvelables,Licence,3,Français,Présentiel,Licence en systèmes électriques intelligents et énergies renouvelables,true
+39cc4a68-1474-557e-9f58-987ae9550712,LIC-MECA-INT,Licence Mécatronique & Systèmes Intelligents,Licence,3,Français,Présentiel,Licence en mécatronique et systèmes intelligents,true
+42d1212d-2ccf-545c-aaf2-9e4b788e8283,ING-INFO,Cycle ingénieur Génie Informatique,Cycle Ingénieur,3,Français,Présentiel,Cycle ingénieur en génie informatique,true
+004d0a52-817c-5c58-9c04-9333c5153c1f,ING-CIVIL,Cycle ingénieur Génie Civil,Cycle Ingénieur,3,Français,Présentiel,Cycle ingénieur en génie civil,true
+e41a9148-e4ae-5268-857e-896b58deac59,ING-INDUS,Cycle ingénieur Génie Industriel,Cycle Ingénieur,3,Français,Présentiel,Cycle ingénieur en génie industriel,true
+16bc6264-cd11-5863-b0b3-b9db58ad7002,ING-MECA,Cycle ingénieur Génie Mécanique,Cycle Ingénieur,3,Français,Présentiel,Cycle ingénieur en génie mécanique,true
+73e758e4-65a3-515d-a6b4-07f625429fbd,ING-PROCEDES,Cycle ingénieur Génie des Procédés,Cycle Ingénieur,3,Français,Présentiel,Cycle ingénieur en génie des procédés,true
+9e2a42e9-6cf1-5803-b6ef-19ea944af557,MASTER-I40,Master Industrie 4.0,Master,2,Français,Présentiel,Mastère/formation Industrie 4.0; durée à confirmer,true
+745609b8-cc06-5ff6-b594-c59bd899870e,ARCH-ISA,Architecture ISA,Architecture,6,Français,Présentiel,Formation en architecture ISA,true
